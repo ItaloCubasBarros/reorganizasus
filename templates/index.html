@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard de Pacientes</title>
+    <style>
+        table {
+            width: 80%;
+            border-collapse: collapse;
+            margin: 20px auto;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #aaa;
+            text-align: center;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        button {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #007BFF;
+        }
+    </style>
+</head>
+<body>
+    <h1>Fila de Pacientes</h1>
+    <table>
+        <tr>
+            <th>Nome</th>
+            <th>Data de Entrada</th>
+            <th>Prioridade</th>
+            <th>Status</th>
+            <th>Data Estimada</th>
+        </tr>
+        {% for paciente in pacientes %}
+        <tr>
+            <td>{{ paciente.nome }}</td>
+            <td>{{ paciente.data_entrada.strftime('%d/%m/%Y %H:%M') }}</td>
+            <td>{{ paciente.prioridade }}</td>
+            <td>{{ paciente.status }}</td>
+            <td>
+                {% if paciente.data_estimada %}
+                    {{ paciente.data_estimada.strftime('%d/%m/%Y') }}
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <form action="/reorganizar_fila" method="POST">
+        <button type="submit">Reorganizar Fila</button>
+    </form>
+
+    <a href="/relatorio">Ver Relatório</a>
+</body>
+</html>
